@@ -1,3 +1,5 @@
+![Banco Diario — Plataforma P2P Lending](banner.jpg)
+
 # Banco Diario — Plataforma P2P Lending
 
 ![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
