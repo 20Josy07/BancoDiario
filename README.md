@@ -9,7 +9,7 @@
 Plataforma web de préstamos *Peer-to-Peer* (P2P Lending) desarrollada bajo una **arquitectura distribuida de microservicios** con **persistencia políglota (MySQL + MongoDB)**, diseñada para conectar de forma segura y auditable a solicitantes de crédito con prestamistas minoritarios.
 
 > 🎥 **Video de Presentación y Demostración Funcional:**  
-> 👉 **[Ver sustentación del proyecto en Google Drive](URL_DEL_VIDEO_EN_GOOGLE_DRIVE)**
+> 👉 **[Ver sustentación del proyecto en Google Drive](https://drive.google.com/file/d/1JWabKkNek3qh7wdE9cv0wjj0V1KZXcoN/view?usp=sharing)**
 
 **Institución:** Universidad Autónoma del Caribe — Facultad de Ingeniería (Ingeniería de Sistemas)  
 **Asignatura:** Diseño de Software (Grupo N1) — Periodo 2026-02  
