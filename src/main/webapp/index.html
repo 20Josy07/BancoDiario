@@ -3,176 +3,280 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Banco Diario · Plataforma P2P</title>
+        <title>Banco Diario · Plataforma Fintech P2P</title>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg">
         <link rel="stylesheet" href="/estilos.css">
     </head>
     <body>
 
         <!-- ================= Inicio de sesión ================= -->
-        <section id="acceso">
-            <div class="tarjeta">
+        <section id="acceso" class="auth-screen">
+            <div class="auth-glow"></div>
+            <div class="tarjeta auth-card">
+                <div class="auth-top-bar">
+                    <span class="badge-pill">P2P Lending · COP</span>
+                    <button type="button" class="btn-icon-ghost" data-toggle-tema title="Cambiar tema">🌓</button>
+                </div>
                 <div class="marca">
-                    <svg viewBox="0 0 32 32" aria-hidden="true">
-                    <rect width="32" height="32" rx="7" fill="#37414c"/>
-                    <path d="M7 10 L16 5 L25 10" fill="none" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                    <line x1="7" y1="13" x2="25" y2="13" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
-                    <line x1="10" y1="15" x2="10" y2="23" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
-                    <line x1="16" y1="15" x2="16" y2="23" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
-                    <line x1="22" y1="15" x2="22" y2="23" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
-                    <line x1="7" y1="25" x2="25" y2="25" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                        <rect width="64" height="64" rx="16" fill="#0f172a"/>
+                        <path d="M14 23 L32 13 L50 23" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="15" y1="28" x2="49" y2="28" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="21" y1="33" x2="21" y2="45" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="32" y1="33" x2="32" y2="45" stroke="#10b981" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="43" y1="33" x2="43" y2="45" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="14" y1="50" x2="50" y2="50" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
                     </svg>
                 </div>
                 <h1>Banco Diario</h1>
-                <p class="sub">Préstamos P2P con garantías · Prototipo de demostración</p>
+                <p class="sub">Préstamos directos entre personas respaldados con garantías</p>
+
                 <form id="form-login">
                     <div class="campo">
-                        <label for="login-correo">Correo</label>
-                        <input id="login-correo" type="email" autocomplete="username" required>
+                        <label for="login-correo">Correo electrónico</label>
+                        <input id="login-correo" type="email" placeholder="usuario@banco.test" autocomplete="username" required>
                     </div>
                     <div class="campo">
                         <label for="login-clave">Contraseña</label>
-                        <input id="login-clave" type="password" autocomplete="current-password" required>
+                        <div class="input-pass">
+                            <input id="login-clave" type="password" placeholder="••••••••" autocomplete="current-password" required>
+                            <button type="button" class="btn-ojo" id="btn-ver-clave" title="Mostrar u ocultar contraseña">👁</button>
+                        </div>
                     </div>
-                    <button class="btn btn-ancho" type="submit">Ingresar</button>
+                    <button class="btn btn-ancho" type="submit">Iniciar sesión</button>
                 </form>
-                <p class="ayuda">
-                    Cuentas de demostración (contraseña <b>Demo1234</b>):<br>
-                    <code>admin@banco.test</code> · <code>solicitante@banco.test</code> · <code>prestamista@banco.test</code>
-                </p>
-                <button class="enlace" id="btn-ir-recuperar">Olvidé mi contraseña</button><br>
-                <button class="enlace" id="btn-ir-registro">¿No tienes cuenta? Crear cuenta</button>
+
+                <div class="demo-box">
+                    <div class="demo-titulo">Acceso rápido demo (clave: <b>Demo1234</b>)</div>
+                    <div class="demo-pills">
+                        <button type="button" class="demo-pill" data-demo="admin@banco.test">🛡 Admin Demo</button>
+                        <button type="button" class="demo-pill" data-demo="solicitante@banco.test">👤 Solicitante Demo</button>
+                        <button type="button" class="demo-pill" data-demo="prestamista@banco.test">💼 Prestamista Demo</button>
+                    </div>
+                </div>
+
+                <div class="auth-links">
+                    <button type="button" class="enlace" id="btn-ir-recuperar">Olvidé mi contraseña</button>
+                    <span>·</span>
+                    <button type="button" class="enlace" id="btn-ir-registro">Crear cuenta nueva</button>
+                </div>
             </div>
         </section>
 
         <!-- ================= Registro ================= -->
-        <section id="registro" class="oculto">
-            <div class="tarjeta" style="width:min(640px,94vw)">
+        <section id="registro" class="auth-screen oculto">
+            <div class="auth-glow"></div>
+            <div class="tarjeta auth-card" style="width:min(620px,94vw)">
                 <h1>Crear cuenta</h1>
-                <p class="sub">Su identidad quedará pendiente de validación (KYC)</p>
+                <p class="sub">Tu identidad quedará pendiente de validación KYC por un administrador</p>
                 <form id="form-registro">
                     <div class="fila-2">
                         <div class="campo">
                             <label for="reg-nombres">Nombres</label>
-                            <input id="reg-nombres" required>
+                            <input id="reg-nombres" placeholder="Ej: Carlos Andrés" required>
                         </div>
                         <div class="campo">
                             <label for="reg-apellidos">Apellidos</label>
-                            <input id="reg-apellidos" required>
+                            <input id="reg-apellidos" placeholder="Ej: Pérez Gómez" required>
                         </div>
                     </div>
                     <div class="fila-2">
                         <div class="campo">
-                            <label for="reg-cedula">Cédula</label>
-                            <input id="reg-cedula" required>
+                            <label for="reg-cedula">Número de cédula</label>
+                            <input id="reg-cedula" placeholder="Ej: 1045678901" required>
                         </div>
                         <div class="campo">
                             <label for="reg-correo">Correo electrónico</label>
-                            <input id="reg-correo" type="email" required>
+                            <input id="reg-correo" type="email" placeholder="correo@ejemplo.com" required>
                         </div>
                     </div>
                     <div class="campo">
                         <label for="reg-clave">Contraseña (mínimo 8 caracteres)</label>
-                        <input id="reg-clave" type="password" minlength="8" required>
+                        <input id="reg-clave" type="password" minlength="8" placeholder="Mínimo 8 caracteres" required>
                     </div>
-                    <div class="fila-2" id="reg-roles">
-                        <label class="campo" style="border:1px solid var(--borde);border-radius:10px;padding:12px;cursor:pointer">
-                            <input type="radio" name="reg-rol" value="SOLICITANTE" checked>
-                            <b>Solicitante</b><br><span class="chico">Solicitar un préstamo</span>
-                        </label>
-                        <label class="campo" style="border:1px solid var(--borde);border-radius:10px;padding:12px;cursor:pointer">
-                            <input type="radio" name="reg-rol" value="PRESTAMISTA">
-                            <b>Prestamista</b><br><span class="chico">Financiar solicitudes</span>
-                        </label>
+                    <div class="campo">
+                        <label>Selecciona tu perfil en la plataforma</label>
+                        <div class="fila-2" id="reg-roles">
+                            <label class="rol-card">
+                                <input type="radio" name="reg-rol" value="SOLICITANTE" checked>
+                                <div>
+                                    <b>Solicitante</b>
+                                    <span class="chico">Solicitar préstamos respaldados con garantía</span>
+                                </div>
+                            </label>
+                            <label class="rol-card">
+                                <input type="radio" name="reg-rol" value="PRESTAMISTA">
+                                <div>
+                                    <b>Prestamista</b>
+                                    <span class="chico">Invertir en solicitudes y generar rendimientos</span>
+                                </div>
+                            </label>
+                        </div>
                     </div>
                     <label class="verificacion">
                         <input type="checkbox" id="reg-terminos" required>
-                        Acepto los términos y el tratamiento de mis datos
+                        Acepto los términos de servicio y el tratamiento de mis datos personales
                     </label>
-                    <button class="btn btn-ancho" type="submit">Crear cuenta</button>
+                    <button class="btn btn-ancho" type="submit">Registrarme ahora</button>
                 </form>
-                <button class="enlace" id="btn-regreso-login">Volver a iniciar sesión</button>
+                <div class="auth-links">
+                    <button type="button" class="enlace" id="btn-regreso-login">← Volver a iniciar sesión</button>
+                </div>
             </div>
         </section>
 
         <!-- ================= Recuperación ================= -->
-        <section id="recuperar" class="oculto">
-            <div class="tarjeta">
+        <section id="recuperar" class="auth-screen oculto">
+            <div class="auth-glow"></div>
+            <div class="tarjeta auth-card">
                 <h1>Recuperar acceso</h1>
-                <p class="sub">Se genera un código local de un solo uso, válido 10 minutos</p>
+                <p class="sub">Genera un código local de un solo uso válido por 10 minutos</p>
                 <form id="form-recuperar">
                     <div class="campo">
                         <label for="rec-correo">Correo registrado</label>
-                        <input id="rec-correo" type="email" required>
+                        <input id="rec-correo" type="email" placeholder="usuario@banco.test" required>
                     </div>
-                    <button class="btn btn-ancho" type="submit">Generar código</button>
+                    <button class="btn btn-ancho" type="submit">Generar código de recuperación</button>
                 </form>
-                <form id="form-restablecer" class="oculto">
-                    <p class="ayuda">Su código de recuperación (guárdelo, se muestra una sola vez):<code id="rec-token"></code></p>
+                <form id="form-restablecer" class="oculto" style="margin-top:16px">
+                    <p class="ayuda">Código generado (cópialo, se muestra una sola vez):<code id="rec-token"></code></p>
                     <div class="campo">
                         <label for="rec-clave">Nueva contraseña (mínimo 8 caracteres)</label>
                         <input id="rec-clave" type="password" minlength="8" required>
                     </div>
                     <button class="btn btn-ancho" type="submit">Restablecer contraseña</button>
                 </form>
-                <button class="enlace" id="btn-rec-regreso">Volver a iniciar sesión</button>
+                <div class="auth-links">
+                    <button type="button" class="enlace" id="btn-rec-regreso">← Volver a iniciar sesión</button>
+                </div>
             </div>
         </section>
 
         <!-- ================= Aplicación ================= -->
         <section id="app" class="oculto">
-            <header>
-                <span class="titulo">BANCO DIARIO</span>
-                <span class="usuario" id="hdr-usuario"></span>
+            <header class="topbar">
+                <div class="brand-cluster">
+                    <div class="brand-logo" aria-hidden="true">
+                        <svg viewBox="0 0 64 64">
+                            <path d="M14 23 L32 13 L50 23" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="15" y1="29" x2="49" y2="29" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="21" y1="35" x2="21" y2="47" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="32" y1="35" x2="32" y2="47" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="43" y1="35" x2="43" y2="47" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="14" y1="52" x2="50" y2="52" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="titulo">BANCO DIARIO</span>
+                        <span class="sub-brand">Fintech P2P</span>
+                    </div>
+                </div>
+
                 <div class="acciones">
-                    <button id="btn-campana" class="campana" title="Notificaciones">🔔 Avisos<span class="punto"></span></button>
-                    <button id="btn-actualizar">↻ Actualizar</button>
-                    <button id="btn-salir">Cerrar sesión</button>
+                    <span class="usuario" id="hdr-usuario"></span>
+                    <button id="btn-campana" class="campana" title="Notificaciones">
+                        🔔 <span class="txt-btn">Avisos</span><span class="punto"></span>
+                    </button>
+                    <button id="btn-actualizar" title="Sincronizar microservicios">↻ <span class="txt-btn">Actualizar</span></button>
+                    <button type="button" data-toggle-tema title="Cambiar modo claro/oscuro">🌓</button>
+                    <button id="btn-salir" class="btn-logout">Salir</button>
                 </div>
             </header>
-            <nav id="menu"></nav>
+
+            <nav id="menu" aria-label="Navegación principal"></nav>
+
             <main>
                 <!-- Resumen -->
                 <section data-panel="resumen">
-                    <h2 id="saludo"></h2>
-                    <p class="descripcion">Valores en COP · Operaciones simuladas de demostración</p>
+                    <div class="hero-banner">
+                        <div>
+                            <span class="hero-eyebrow">Panel financiero · Valores en COP</span>
+                            <h2 id="saludo"></h2>
+                            <p class="descripcion" style="margin-bottom:0">Gestiona solicitudes, fondeo colaborativo, acuerdos y soporte en tiempo real.</p>
+                        </div>
+                        <div class="hero-cta" id="hero-cta"></div>
+                    </div>
+
                     <div class="indicadores" id="indicadores"></div>
+
                     <div class="acciones-fila">
                         <button class="btn-sec" id="btn-reporte-csv">⬇ Exportar reporte (CSV)</button>
                         <button class="btn-sec" id="btn-imprimir">🖨 Imprimir reporte</button>
                         <button class="btn-sec oculto" id="btn-ganancias">📊 Ver ganancias</button>
                     </div>
+
+                    <div class="resumen-grid">
+                        <div class="panel-card">
+                            <div class="panel-card-head">
+                                <h3>Actividad reciente de préstamos</h3>
+                                <button type="button" class="enlace" id="btn-ver-todos-prestamos">Ver todos →</button>
+                            </div>
+                            <div id="resumen-prestamos"></div>
+                        </div>
+                        <div class="panel-card">
+                            <div class="panel-card-head">
+                                <h3>Últimas notificaciones</h3>
+                                <button type="button" class="enlace" id="btn-ver-todos-avisos">Ver todas →</button>
+                            </div>
+                            <div id="resumen-avisos"></div>
+                        </div>
+                    </div>
                 </section>
 
                 <!-- Préstamos / Marketplace -->
                 <section data-panel="prestamos" class="panel-oculto">
-                    <h2 id="titulo-prestamos">Préstamos</h2>
-                    <p class="descripcion" id="desc-prestamos"></p>
-                    <div class="acciones-fila" id="acciones-prestamos"></div>
+                    <div class="section-header">
+                        <div>
+                            <h2 id="titulo-prestamos">Préstamos</h2>
+                            <p class="descripcion" id="desc-prestamos"></p>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-prestamos">
+                        <div class="acciones-fila" id="acciones-prestamos" style="margin-bottom:0"></div>
+                        <div class="filtros-bar">
+                            <input type="search" id="filtro-buscar" placeholder="Buscar por ID o solicitante…">
+                            <select id="filtro-estado">
+                                <option value="">Todos los estados</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Pendiente de Fondeo">Pendiente de Fondeo</option>
+                                <option value="Financiada">Financiada</option>
+                                <option value="Activo">Activo</option>
+                                <option value="Pagado">Pagado</option>
+                                <option value="En Mora">En Mora</option>
+                                <option value="Rechazado">Rechazado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="seleccion-banner" id="seleccion-banner">
+                        💡 Haz clic sobre una fila de la tabla para seleccionarla y habilitar las acciones correspondientes.
+                    </div>
+
                     <div class="tabla-wrap"><table id="tabla-prestamos"></table></div>
                 </section>
 
                 <!-- KYC -->
                 <section data-panel="kyc" class="panel-oculto">
                     <h2>Validación KYC</h2>
-                    <p class="descripcion">Verificación de identidad de los usuarios registrados</p>
+                    <p class="descripcion">Verificación de identidad y documentos de los usuarios registrados</p>
                     <div class="tabla-wrap"><table id="tabla-kyc"></table></div>
                 </section>
 
                 <!-- Configuración -->
                 <section data-panel="config" class="panel-oculto">
                     <h2>Configuración de la plataforma</h2>
-                    <p class="descripcion">Parámetros globales para nuevos acuerdos</p>
+                    <p class="descripcion">Parámetros financieros globales aplicables a nuevos acuerdos</p>
                     <div class="formulario">
                         <h3>Parámetros financieros</h3>
                         <div class="fila-2">
                             <div class="campo">
                                 <label for="cfg-tasa">Tasa mensual simple (%)</label>
-                                <input id="cfg-tasa">
+                                <input id="cfg-tasa" type="number" step="0.1">
                             </div>
                             <div class="campo">
                                 <label for="cfg-maximo">Monto máximo COP</label>
-                                <input id="cfg-maximo">
+                                <input id="cfg-maximo" type="number" step="100000">
                             </div>
                         </div>
                         <button class="btn" id="btn-configurar">Guardar parámetros</button>
@@ -182,57 +286,69 @@
                 <!-- Perfil -->
                 <section data-panel="perfil" class="panel-oculto">
                     <h2>Mi perfil</h2>
-                    <p class="descripcion">Actualice sus datos personales y contraseña</p>
+                    <p class="descripcion">Administra tu información personal, estado de verificación y credenciales</p>
                     <div class="formulario">
-                        <h3>Datos personales</h3>
+                        <div class="perfil-header">
+                            <div class="avatar-circulo" id="pf-avatar">SD</div>
+                            <div>
+                                <h3 id="pf-titulo-nombre" style="margin-bottom:2px">Perfil de usuario</h3>
+                                <span class="chico">Estado de verificación KYC: <b id="pf-kyc"></b></span>
+                            </div>
+                        </div>
+
                         <div class="campo">
-                            <label for="pf-correo">Correo (no editable)</label>
+                            <label for="pf-correo">Correo electrónico (no editable)</label>
                             <input id="pf-correo" disabled>
                         </div>
                         <div class="campo">
-                            <label for="pf-nombre">Nombre</label>
+                            <label for="pf-nombre">Nombre completo</label>
                             <input id="pf-nombre" required>
                         </div>
                         <div class="fila-2">
                             <div class="campo">
-                                <label for="pf-telefono">Teléfono</label>
-                                <input id="pf-telefono">
+                                <label for="pf-telefono">Teléfono de contacto</label>
+                                <input id="pf-telefono" placeholder="Ej: 300 123 4567">
                             </div>
                             <div class="campo">
-                                <label for="pf-documento">Documento</label>
+                                <label for="pf-documento">Documento de identidad</label>
                                 <input id="pf-documento">
                             </div>
                         </div>
                         <div class="campo">
                             <label for="pf-clave">Nueva contraseña (opcional, mínimo 8 caracteres)</label>
-                            <input id="pf-clave" type="password" placeholder="Deje vacío para conservar la actual">
+                            <input id="pf-clave" type="password" placeholder="Dejar en blanco para mantener la actual">
                         </div>
-                        <p class="ayuda">Estado KYC: <b id="pf-kyc"></b> · El documento queda bloqueado cuando el KYC está aprobado.</p>
-                        <button class="btn" id="btn-perfil">Guardar perfil</button>
+                        <p class="ayuda">El número de documento queda protegido una vez que tu KYC haya sido aprobado.</p>
+                        <button class="btn" id="btn-perfil">Guardar cambios del perfil</button>
                     </div>
                 </section>
 
                 <!-- Notificaciones -->
                 <section data-panel="avisos" class="panel-oculto">
-                    <h2>Notificaciones</h2>
-                    <p class="descripcion">Avisos de su actividad en la plataforma</p>
-                    <div class="acciones-fila">
-                        <button class="btn-sec" id="btn-leer-todas">Marcar todas como leídas</button>
+                    <div class="section-header">
+                        <div>
+                            <h2>Notificaciones</h2>
+                            <p class="descripcion">Alertas sobre solicitudes, fondeos, cuotas y respuestas PQR</p>
+                        </div>
+                        <button class="btn-sec" id="btn-leer-todas">✓ Marcar todas como leídas</button>
                     </div>
                     <div class="lista-avisos" id="lista-avisos"></div>
                 </section>
 
                 <!-- PQR -->
                 <section data-panel="pqr" class="panel-oculto">
-                    <h2>Centro de ayuda / PQR</h2>
-                    <p class="descripcion">Peticiones, quejas y reclamos</p>
-                    <div class="acciones-fila">
-                        <button class="btn" id="btn-nuevo-pqr">+ Nuevo ticket</button>
+                    <div class="section-header">
+                        <div>
+                            <h2>Centro de ayuda / PQR</h2>
+                            <p class="descripcion">Radica y haz seguimiento a tus peticiones, quejas y reclamos</p>
+                        </div>
+                        <button class="btn" id="btn-nuevo-pqr">+ Nuevo ticket PQR</button>
                     </div>
                     <div class="lista-pqr" id="lista-pqr"></div>
                 </section>
             </main>
-            <footer>Banco Diario · Valores en COP · Operaciones de prueba</footer>
+
+            <footer>Banco Diario · Arquitectura de Microservicios P2P · Valores en COP</footer>
         </section>
 
         <div id="toasts"></div>

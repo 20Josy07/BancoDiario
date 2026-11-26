@@ -24,7 +24,7 @@ public class SimBD {
         String h = BCrypt.hashpw("Demo1234", BCrypt.gensalt(12));
         Usuario a = new Usuario(1, "Administrador Demo", "admin@banco.test", h, Usuario.Rol.ADMINISTRADOR);
         a.kyc = "Aprobado"; usuarios.put(a.id, a);
-        Usuario s = new Usuario(2, "Tania Demo", "solicitante@banco.test", h, Usuario.Rol.SOLICITANTE);
+        Usuario s = new Usuario(2, "Solicitante Demo", "solicitante@banco.test", h, Usuario.Rol.SOLICITANTE);
         s.kyc = "Aprobado"; s.documento = "DEMO-001"; usuarios.put(s.id, s);
         Usuario p = new Usuario(3, "Inversor Demo", "prestamista@banco.test", h, Usuario.Rol.PRESTAMISTA);
         p.kyc = "Aprobado"; p.saldoDisponible = new BigDecimal("5000000"); usuarios.put(p.id, p);

@@ -1,9 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-    <rect width="32" height="32" rx="7" fill="#37414c"/>
-    <path d="M7 10 L16 5 L25 10" fill="none" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="7" y1="13" x2="25" y2="13" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="10" y1="15" x2="10" y2="23" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="16" y1="15" x2="16" y2="23" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="22" y1="15" x2="22" y2="23" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="7" y1="25" x2="25" y2="25" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <path d="M14 23 L32 13 L50 23" fill="none" stroke="url(#accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="15" y1="28" x2="49" y2="28" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+  <line x1="21" y1="33" x2="21" y2="45" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+  <line x1="32" y1="33" x2="32" y2="45" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" />
+  <line x1="43" y1="33" x2="43" y2="45" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+  <line x1="14" y1="50" x2="50" y2="50" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
 </svg>
