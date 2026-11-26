@@ -14,7 +14,7 @@ Plataforma web de préstamos *Peer-to-Peer* (P2P Lending) desarrollada bajo una 
 > 👉 **[Ver sustentación del proyecto en Google Drive](https://drive.google.com/file/d/1JWabKkNek3qh7wdE9cv0wjj0V1KZXcoN/view?usp=sharing)**
 
 **Institución:** Universidad Autónoma del Caribe — Facultad de Ingeniería (Ingeniería de Sistemas)  
-**Asignatura:** Diseño de Software (Grupo N1) — Periodo 2026-02  
+**Asignatura:** Diseño de Software — Periodo 2026-02  
 
 ---
 
