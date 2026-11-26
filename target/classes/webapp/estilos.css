@@ -1,0 +1,604 @@
+/* ====== Banco Diario · Interfaz web ====== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --vino: #37414c;
+    --vino-osc: #2a323b;
+    --crema: #eef0f2;
+    --blanco: #ffffff;
+    --texto: #282f38;
+    --texto-suave: #454b53;
+    --borde: #cfd3d8;
+    --exito: #1d7a46;
+    --peligro: #b3261e;
+    --aviso: #8a5a00;
+    --sombra: 0 10px 30px rgba(40, 47, 56, .12);
+}
+
+body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+/* ---------- Pantallas de acceso ---------- */
+#acceso, #registro, #recuperar {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.tarjeta {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    padding: 34px 36px 26px;
+    width: min(420px, 94vw);
+    text-align: center;
+}
+
+.tarjeta .marca {
+    display: grid;
+    place-items: center;
+    margin-bottom: 10px;
+}
+.tarjeta .marca svg {
+    width: 54px;
+    height: 54px;
+}
+.tarjeta h1 {
+    font-size: 24px;
+    margin-bottom: 4px;
+    color: var(--texto);
+}
+.tarjeta .sub {
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin-bottom: 22px;
+}
+
+.campo {
+    text-align: left;
+    margin-bottom: 14px;
+}
+.campo label {
+    display: block;
+    font-size: 12.5px;
+    color: var(--texto-suave);
+    margin-bottom: 6px;
+}
+.campo input, .campo select, .campo textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    border: 1px solid #b3b9c1;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--texto);
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus {
+    outline: 2px solid var(--vino);
+    border-color: var(--vino);
+}
+.campo textarea {
+    resize: vertical;
+    min-height: 74px;
+}
+.campo input:disabled {
+    background: var(--crema);
+    color: var(--texto-suave);
+}
+
+.fila-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.ayuda {
+    text-align: left;
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin: 4px 0 12px;
+}
+.ayuda code {
+    background: var(--crema);
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 2px 8px;
+    display: block;
+    margin-top: 6px;
+    user-select: all;
+    word-break: break-all;
+}
+
+/* ---------- Botones y enlaces ---------- */
+button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+}
+
+.btn {
+    background: var(--vino);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 11px 16px;
+    transition: background .15s;
+}
+.btn:hover {
+    background: var(--vino-osc);
+}
+
+.btn-sec {
+    background: #fff;
+    color: var(--vino);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 9px 14px;
+    border: 1px solid var(--borde);
+}
+.btn-sec:hover {
+    background: var(--crema);
+}
+
+.btn-mini {
+    background: var(--vino);
+    color: #fff;
+    font-size: 12px;
+    padding: 6px 10px;
+}
+.btn-mini:hover {
+    background: var(--vino-osc);
+}
+
+.enlace {
+    background: none;
+    color: var(--vino);
+    font-size: 13px;
+    text-decoration: underline;
+    padding: 6px 2px;
+}
+.enlace:hover {
+    color: var(--vino-osc);
+}
+
+.btn-ancho {
+    width: 100%;
+}
+
+/* ---------- Aplicación ---------- */
+header {
+    background: var(--vino);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 22px;
+    flex-wrap: wrap;
+}
+header .titulo {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .4px;
+}
+header .usuario {
+    background: rgba(255, 255, 255, .14);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 13px;
+}
+header .acciones {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+header button {
+    background: rgba(255, 255, 255, .16);
+    color: #fff;
+    font-size: 12.5px;
+    padding: 8px 14px;
+}
+header button:hover {
+    background: rgba(255, 255, 255, .28);
+}
+header .campana {
+    position: relative;
+}
+header .campana .punto {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff5a52;
+    display: none;
+}
+header .campana.con-nuevas .punto {
+    display: block;
+}
+
+nav {
+    background: #fff;
+    border-bottom: 1px solid var(--borde);
+    display: flex;
+    gap: 4px;
+    padding: 0 18px;
+    overflow-x: auto;
+}
+nav button {
+    background: none;
+    color: var(--texto-suave);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 13px 15px;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+}
+nav button.activo {
+    color: var(--vino);
+    border-bottom-color: var(--vino);
+}
+nav button:hover {
+    color: var(--vino);
+}
+
+main {
+    padding: 22px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.panel-oculto {
+    display: none !important;
+}
+
+h2 {
+    font-size: 21px;
+    margin-bottom: 4px;
+}
+.descripcion {
+    color: var(--texto-suave);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* ---------- Indicadores ---------- */
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+.indicador {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+.indicador .nombre {
+    font-size: 12.5px;
+    color: var(--texto-suave);
+    margin-bottom: 8px;
+}
+.indicador .valor {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.acciones-fila {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+/* ---------- Tablas ---------- */
+.tabla-wrap {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    overflow: auto;
+    box-shadow: var(--sombra);
+    max-height: 62vh;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13.5px;
+}
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e8eaee;
+    white-space: nowrap;
+}
+th {
+    background: var(--vino);
+    color: #fff;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    position: sticky;
+    top: 0;
+}
+tr:last-child td {
+    border-bottom: none;
+}
+tbody tr:hover {
+    background: #f6f7f9;
+}
+.chico {
+    font-size: 12px;
+    color: var(--texto-suave);
+}
+.sin-datos {
+    padding: 26px;
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 13.5px;
+}
+
+.etiqueta {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 3px 11px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+.etiqueta.aprobada, .etiqueta.Activa, .etiqueta.Aprobado, .etiqueta.Pagado, .etiqueta.Pagada, .etiqueta.Cerrado {
+    background: #e0f2e8;
+    color: var(--exito);
+}
+.etiqueta.Rechazada, .etiqueta.Rechazado {
+    background: #fbe4e2;
+    color: var(--peligro);
+}
+.etiqueta.mora {
+    background: #fdeccc;
+    color: var(--aviso);
+}
+/* Estados neutros (Pendiente, Abierto, Sin evaluar) con clases simples. */
+.etiqueta.Pendiente, .etiqueta.Abierto, .etiqueta.neutral {
+    background: #e8eaee;
+    color: var(--texto-suave);
+}
+.etiqueta.fondeo {
+    background: #e0ecf7;
+    color: #14507a;
+}
+.etiqueta.Financiada {
+    background: #e0ecf7;
+    color: #14507a;
+}
+
+/* ---------- Formularios en panel ---------- */
+.formulario {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+    max-width: 720px;
+}
+.formulario h3 {
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+/* ---------- Notificaciones y PQR ---------- */
+.lista-avisos, .lista-pqr {
+    display: grid;
+    gap: 10px;
+}
+.aviso, .pqr-item {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.aviso .nueva {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff5a52;
+    flex: none;
+}
+.aviso.leida {
+    opacity: .72;
+}
+.aviso .texto {
+    flex: 1;
+    font-size: 13.5px;
+}
+.aviso .fecha {
+    font-size: 11.5px;
+    color: var(--texto-suave);
+}
+
+.pqr-item .cabecera {
+    font-weight: 600;
+    font-size: 13.5px;
+}
+.pqr-item .detalle {
+    flex: 1;
+    min-width: 260px;
+}
+.pqr-item .texto {
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin-top: 4px;
+    white-space: pre-wrap;
+}
+
+/* ---------- Gráfico de barras ---------- */
+.grafico {
+    display: grid;
+    gap: 12px;
+}
+.barra-item {
+    display: grid;
+    grid-template-columns: 70px 1fr 160px;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+}
+.barra-pista {
+    background: var(--crema);
+    border-radius: 8px;
+    height: 22px;
+    overflow: hidden;
+}
+.barra-relleno {
+    background: var(--vino);
+    height: 100%;
+    border-radius: 8px 0 0 8px;
+}
+
+/* ---------- Modal ---------- */
+dialog {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(40, 47, 56, .3);
+    padding: 0;
+    width: min(760px, 94vw);
+    max-height: 88vh;
+    /* El reset global (* { margin: 0 }) anula el "margin: auto" nativo del <dialog>,
+       que es lo que lo centra dentro de su area de posicionamiento (inset: 0).
+       Se restablece de forma explicita para que salga centrado en pantalla. */
+    margin: auto;
+    max-width: 94vw;
+}
+dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+dialog::backdrop {
+    background: rgba(40, 47, 56, .45);
+}
+.modal-cabecera {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--borde);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.modal-cabecera h3 {
+    font-size: 16px;
+    flex: 1;
+}
+.modal-cuerpo {
+    padding: 18px 20px;
+    overflow: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+.modal-cuerpo pre {
+    background: var(--crema);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    font-family: Consolas, "Courier New", monospace;
+}
+.modal-cuerpo table {
+    font-size: 12.5px;
+}
+.modal-pie {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    border-top: 1px solid var(--borde);
+    padding: 12px 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+.modal-pie .izq {
+    margin-right: auto;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.verificacion {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+    margin: 4px 0 10px;
+}
+.verificacion input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--vino);
+}
+
+/* ---------- Toasts ---------- */
+#toasts {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    display: grid;
+    gap: 8px;
+    z-index: 50;
+    max-width: min(420px, 90vw);
+}
+.toast {
+    background: var(--vino);
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    box-shadow: var(--sombra);
+    animation: entrar .25s ease;
+}
+.toast.error {
+    background: var(--peligro);
+}
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Utilidades ---------- */
+.oculto {
+    display: none !important;
+}
+.mono {
+    font-family: Consolas, "Courier New", monospace;
+}
+footer {
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 12px;
+    padding: 18px;
+}

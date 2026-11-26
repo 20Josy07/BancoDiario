@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Banco Diario · Plataforma P2P</title>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        <link rel="stylesheet" href="/estilos.css">
+    </head>
+    <body>
+
+        <!-- ================= Inicio de sesión ================= -->
+        <section id="acceso">
+            <div class="tarjeta">
+                <div class="marca">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <rect width="32" height="32" rx="7" fill="#37414c"/>
+                    <path d="M7 10 L16 5 L25 10" fill="none" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="7" y1="13" x2="25" y2="13" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="10" y1="15" x2="10" y2="23" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="16" y1="15" x2="16" y2="23" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="22" y1="15" x2="22" y2="23" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="7" y1="25" x2="25" y2="25" stroke="#eef0f2" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h1>Banco Diario</h1>
+                <p class="sub">Préstamos P2P con garantías · Prototipo de demostración</p>
+                <form id="form-login">
+                    <div class="campo">
+                        <label for="login-correo">Correo</label>
+                        <input id="login-correo" type="email" autocomplete="username" required>
+                    </div>
+                    <div class="campo">
+                        <label for="login-clave">Contraseña</label>
+                        <input id="login-clave" type="password" autocomplete="current-password" required>
+                    </div>
+                    <button class="btn btn-ancho" type="submit">Ingresar</button>
+                </form>
+                <p class="ayuda">
+                    Cuentas de demostración (contraseña <b>Demo1234</b>):<br>
+                    <code>admin@banco.test</code> · <code>solicitante@banco.test</code> · <code>prestamista@banco.test</code>
+                </p>
+                <button class="enlace" id="btn-ir-recuperar">Olvidé mi contraseña</button><br>
+                <button class="enlace" id="btn-ir-registro">¿No tienes cuenta? Crear cuenta</button>
+            </div>
+        </section>
+
+        <!-- ================= Registro ================= -->
+        <section id="registro" class="oculto">
+            <div class="tarjeta" style="width:min(640px,94vw)">
+                <h1>Crear cuenta</h1>
+                <p class="sub">Su identidad quedará pendiente de validación (KYC)</p>
+                <form id="form-registro">
+                    <div class="fila-2">
+                        <div class="campo">
+                            <label for="reg-nombres">Nombres</label>
+                            <input id="reg-nombres" required>
+                        </div>
+                        <div class="campo">
+                            <label for="reg-apellidos">Apellidos</label>
+                            <input id="reg-apellidos" required>
+                        </div>
+                    </div>
+                    <div class="fila-2">
+                        <div class="campo">
+                            <label for="reg-cedula">Cédula</label>
+                            <input id="reg-cedula" required>
+                        </div>
+                        <div class="campo">
+                            <label for="reg-correo">Correo electrónico</label>
+                            <input id="reg-correo" type="email" required>
+                        </div>
+                    </div>
+                    <div class="campo">
+                        <label for="reg-clave">Contraseña (mínimo 8 caracteres)</label>
+                        <input id="reg-clave" type="password" minlength="8" required>
+                    </div>
+                    <div class="fila-2" id="reg-roles">
+                        <label class="campo" style="border:1px solid var(--borde);border-radius:10px;padding:12px;cursor:pointer">
+                            <input type="radio" name="reg-rol" value="SOLICITANTE" checked>
+                            <b>Solicitante</b><br><span class="chico">Solicitar un préstamo</span>
+                        </label>
+                        <label class="campo" style="border:1px solid var(--borde);border-radius:10px;padding:12px;cursor:pointer">
+                            <input type="radio" name="reg-rol" value="PRESTAMISTA">
+                            <b>Prestamista</b><br><span class="chico">Financiar solicitudes</span>
+                        </label>
+                    </div>
+                    <label class="verificacion">
+                        <input type="checkbox" id="reg-terminos" required>
+                        Acepto los términos y el tratamiento de mis datos
+                    </label>
+                    <button class="btn btn-ancho" type="submit">Crear cuenta</button>
+                </form>
+                <button class="enlace" id="btn-regreso-login">Volver a iniciar sesión</button>
+            </div>
+        </section>
+
+        <!-- ================= Recuperación ================= -->
+        <section id="recuperar" class="oculto">
+            <div class="tarjeta">
+                <h1>Recuperar acceso</h1>
+                <p class="sub">Se genera un código local de un solo uso, válido 10 minutos</p>
+                <form id="form-recuperar">
+                    <div class="campo">
+                        <label for="rec-correo">Correo registrado</label>
+                        <input id="rec-correo" type="email" required>
+                    </div>
+                    <button class="btn btn-ancho" type="submit">Generar código</button>
+                </form>
+                <form id="form-restablecer" class="oculto">
+                    <p class="ayuda">Su código de recuperación (guárdelo, se muestra una sola vez):<code id="rec-token"></code></p>
+                    <div class="campo">
+                        <label for="rec-clave">Nueva contraseña (mínimo 8 caracteres)</label>
+                        <input id="rec-clave" type="password" minlength="8" required>
+                    </div>
+                    <button class="btn btn-ancho" type="submit">Restablecer contraseña</button>
+                </form>
+                <button class="enlace" id="btn-rec-regreso">Volver a iniciar sesión</button>
+            </div>
+        </section>
+
+        <!-- ================= Aplicación ================= -->
+        <section id="app" class="oculto">
+            <header>
+                <span class="titulo">BANCO DIARIO</span>
+                <span class="usuario" id="hdr-usuario"></span>
+                <div class="acciones">
+                    <button id="btn-campana" class="campana" title="Notificaciones">🔔 Avisos<span class="punto"></span></button>
+                    <button id="btn-actualizar">↻ Actualizar</button>
+                    <button id="btn-salir">Cerrar sesión</button>
+                </div>
+            </header>
+            <nav id="menu"></nav>
+            <main>
+                <!-- Resumen -->
+                <section data-panel="resumen">
+                    <h2 id="saludo"></h2>
+                    <p class="descripcion">Valores en COP · Operaciones simuladas de demostración</p>
+                    <div class="indicadores" id="indicadores"></div>
+                    <div class="acciones-fila">
+                        <button class="btn-sec" id="btn-reporte-csv">⬇ Exportar reporte (CSV)</button>
+                        <button class="btn-sec" id="btn-imprimir">🖨 Imprimir reporte</button>
+                        <button class="btn-sec oculto" id="btn-ganancias">📊 Ver ganancias</button>
+                    </div>
+                </section>
+
+                <!-- Préstamos / Marketplace -->
+                <section data-panel="prestamos" class="panel-oculto">
+                    <h2 id="titulo-prestamos">Préstamos</h2>
+                    <p class="descripcion" id="desc-prestamos"></p>
+                    <div class="acciones-fila" id="acciones-prestamos"></div>
+                    <div class="tabla-wrap"><table id="tabla-prestamos"></table></div>
+                </section>
+
+                <!-- KYC -->
+                <section data-panel="kyc" class="panel-oculto">
+                    <h2>Validación KYC</h2>
+                    <p class="descripcion">Verificación de identidad de los usuarios registrados</p>
+                    <div class="tabla-wrap"><table id="tabla-kyc"></table></div>
+                </section>
+
+                <!-- Configuración -->
+                <section data-panel="config" class="panel-oculto">
+                    <h2>Configuración de la plataforma</h2>
+                    <p class="descripcion">Parámetros globales para nuevos acuerdos</p>
+                    <div class="formulario">
+                        <h3>Parámetros financieros</h3>
+                        <div class="fila-2">
+                            <div class="campo">
+                                <label for="cfg-tasa">Tasa mensual simple (%)</label>
+                                <input id="cfg-tasa">
+                            </div>
+                            <div class="campo">
+                                <label for="cfg-maximo">Monto máximo COP</label>
+                                <input id="cfg-maximo">
+                            </div>
+                        </div>
+                        <button class="btn" id="btn-configurar">Guardar parámetros</button>
+                    </div>
+                </section>
+
+                <!-- Perfil -->
+                <section data-panel="perfil" class="panel-oculto">
+                    <h2>Mi perfil</h2>
+                    <p class="descripcion">Actualice sus datos personales y contraseña</p>
+                    <div class="formulario">
+                        <h3>Datos personales</h3>
+                        <div class="campo">
+                            <label for="pf-correo">Correo (no editable)</label>
+                            <input id="pf-correo" disabled>
+                        </div>
+                        <div class="campo">
+                            <label for="pf-nombre">Nombre</label>
+                            <input id="pf-nombre" required>
+                        </div>
+                        <div class="fila-2">
+                            <div class="campo">
+                                <label for="pf-telefono">Teléfono</label>
+                                <input id="pf-telefono">
+                            </div>
+                            <div class="campo">
+                                <label for="pf-documento">Documento</label>
+                                <input id="pf-documento">
+                            </div>
+                        </div>
+                        <div class="campo">
+                            <label for="pf-clave">Nueva contraseña (opcional, mínimo 8 caracteres)</label>
+                            <input id="pf-clave" type="password" placeholder="Deje vacío para conservar la actual">
+                        </div>
+                        <p class="ayuda">Estado KYC: <b id="pf-kyc"></b> · El documento queda bloqueado cuando el KYC está aprobado.</p>
+                        <button class="btn" id="btn-perfil">Guardar perfil</button>
+                    </div>
+                </section>
+
+                <!-- Notificaciones -->
+                <section data-panel="avisos" class="panel-oculto">
+                    <h2>Notificaciones</h2>
+                    <p class="descripcion">Avisos de su actividad en la plataforma</p>
+                    <div class="acciones-fila">
+                        <button class="btn-sec" id="btn-leer-todas">Marcar todas como leídas</button>
+                    </div>
+                    <div class="lista-avisos" id="lista-avisos"></div>
+                </section>
+
+                <!-- PQR -->
+                <section data-panel="pqr" class="panel-oculto">
+                    <h2>Centro de ayuda / PQR</h2>
+                    <p class="descripcion">Peticiones, quejas y reclamos</p>
+                    <div class="acciones-fila">
+                        <button class="btn" id="btn-nuevo-pqr">+ Nuevo ticket</button>
+                    </div>
+                    <div class="lista-pqr" id="lista-pqr"></div>
+                </section>
+            </main>
+            <footer>Banco Diario · Valores en COP · Operaciones de prueba</footer>
+        </section>
+
+        <div id="toasts"></div>
+        <dialog id="modal"></dialog>
+
+        <script src="/app.js"></script>
+    </body>
+</html>
