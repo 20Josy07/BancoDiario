@@ -1,0 +1,39 @@
+@startuml paquetes_clases_ms_usuarios_mvc
+title Diagrama de Paquetes con Clases - ms-usuarios-kyc (Patron MVC + MySQL)
+package "ms-usuarios-kyc [Puerto 8081]" {
+  package "modelo" {
+    class Usuario
+    class TokenReset
+    enum Rol
+  }
+  package "vista" {
+    class VistaRespuestaJson
+  }
+  package "controlador" {
+    class ControladorApiUsuarios
+    class GestorSesion <<Singleton>>
+  }
+  package "dao" {
+    interface IUsuarioDAO
+    class UsuarioDAOImpl <<DAO>>
+    class DAOFactory <<Factory>>
+  }
+  package "dto" {
+    class UsuarioDTO
+    class LoginRequestDTO
+    class LoginResponseDTO
+    class RegistroRequestDTO
+    class KycActualizacionDTO
+  }
+  package "db & config" {
+    class MySQLConnectionSingleton <<Singleton>>
+    class ConfiguracionSistemaSingleton <<Singleton>>
+  }
+}
+ControladorApiUsuarios --> IUsuarioDAO
+ControladorApiUsuarios --> VistaRespuestaJson
+ControladorApiUsuarios ..> UsuarioDTO
+UsuarioDAOImpl ..|> IUsuarioDAO
+DAOFactory ..> UsuarioDAOImpl
+UsuarioDAOImpl --> MySQLConnectionSingleton
+@enduml

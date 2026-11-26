@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_14
+title Caso de Uso Nivel 1 - CU14: Gestionar Casos de Mora
+left to right direction
+actor "Administrador" as A
+rectangle "Banco Diario" {
+  usecase "Gestionar Casos de Mora" as UC14
+  usecase "Enviar Alerta de Mora" as INC14
+  UC14 ..> INC14 : <<include>>
+}
+A --> UC14
+@enduml

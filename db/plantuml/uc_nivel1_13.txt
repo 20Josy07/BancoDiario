@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_13
+title Caso de Uso Nivel 1 - CU13: Generar Acuerdo Financiero
+left to right direction
+actor "Administrador" as A
+rectangle "Banco Diario" {
+  usecase "Generar Acuerdo Financiero" as UC13
+  usecase "Calcular Tabla de Amortizacion" as INC13
+  UC13 ..> INC13 : <<include>>
+}
+A --> UC13
+@enduml

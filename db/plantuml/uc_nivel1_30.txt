@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_30
+title Caso de Uso Nivel 1 - CU30: Reabrir PQR Cerrada
+left to right direction
+actor "Solicitante" as A
+rectangle "Banco Diario" {
+  usecase "Reabrir PQR Cerrada" as UC30
+  usecase "Registrar Motivo de Reapertura" as INC30
+  UC30 ..> INC30 : <<include>>
+}
+A --> UC30
+@enduml

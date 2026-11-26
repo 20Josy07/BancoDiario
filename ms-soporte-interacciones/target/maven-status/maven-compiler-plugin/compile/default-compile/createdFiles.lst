@@ -1,0 +1,11 @@
+co\edu\uac\mssoporte\dao\IPqrDAO.class
+co\edu\uac\mssoporte\modelo\Comentario.class
+co\edu\uac\mssoporte\modelo\PQR.class
+co\edu\uac\mssoporte\app\Main.class
+co\edu\uac\mssoporte\db\MongoConnectionSingleton.class
+co\edu\uac\mssoporte\dao\DAOFactory.class
+co\edu\uac\mssoporte\modelo\Notificacion.class
+co\edu\uac\mssoporte\utilidades\UtilidadesHttp.class
+co\edu\uac\mssoporte\controller\ControladorApiSoporte.class
+co\edu\uac\mssoporte\dao\PqrMongoDAOImpl.class
+co\edu\uac\mssoporte\service\SoporteService.class

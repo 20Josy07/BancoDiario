@@ -1,0 +1,94 @@
+@startuml Banco_Diario_ER
+skinparam layoutEngine smetana
+title Modelo Relacional - Bases de Datos MySQL
+
+package "bd_usuario (ms-usuarios-kyc)" {
+    entity Usuario {
+        * id : INT <<PK>>
+        --
+        nombre : VARCHAR(100)
+        correo : VARCHAR(150)
+        hash_clave : VARCHAR(255)
+        telefono : VARCHAR(30)
+        documento : VARCHAR(50)
+        kyc : ENUM
+        rol : ENUM
+        saldo_disponible : DECIMAL(15,2)
+    }
+    entity ValidacionKYC {
+        * id : INT <<PK>>
+        --
+        * id_usuario : INT <<FK>>
+        * id_administrador : INT <<FK>>
+        estado : ENUM
+        fecha : TIMESTAMP
+    }
+    entity TokenReset {
+        * token : VARCHAR(100) <<PK>>
+        --
+        correo : VARCHAR(150)
+        expira : TIMESTAMP
+        intentos : INT
+    }
+}
+
+package "bd_prestamo (ms-prestamos-pagos)" {
+    entity Prestamo {
+        * id : INT <<PK>>
+        --
+        * solicitante : INT <<FK>>
+        monto : DECIMAL(15,2)
+        meses : INT
+        estado : ENUM
+        riesgo : ENUM
+        fondeado : DECIMAL(15,2)
+        tasa : DECIMAL(5,2)
+    }
+    entity Garantia {
+        * prestamo : INT <<PK,FK>>
+        --
+        descripcion : TEXT
+        valor : DECIMAL(15,2)
+        soporte : VARCHAR(255)
+    }
+    entity Cuota {
+        * prestamo : INT <<PK,FK>>
+        * numero : INT <<PK>>
+        --
+        fecha : DATE
+        monto : DECIMAL(15,2)
+        abonado : DECIMAL(15,2)
+    }
+    entity Pago {
+        * id : INT <<PK>>
+        --
+        * prestamo : INT <<FK>>
+        cuota : INT
+        monto : DECIMAL(15,2)
+        fecha : TIMESTAMP
+    }
+    entity Financiamiento {
+        * id : INT <<PK>>
+        --
+        * prestamo : INT <<FK>>
+        * prestamista : INT <<FK>>
+        monto : DECIMAL(15,2)
+    }
+    entity AcuerdoFinanciero {
+        * prestamo : INT <<PK,FK>>
+        --
+        texto : TEXT
+        aceptado : TIMESTAMP
+        ip_origen : VARCHAR(45)
+    }
+}
+
+Usuario ||--o{ ValidacionKYC
+Usuario ||--o{ Prestamo
+Usuario ||--o{ Financiamiento
+Prestamo ||--|| Garantia
+Prestamo ||--o{ Cuota
+Prestamo ||--o{ Pago
+Prestamo ||--o{ Financiamiento
+Prestamo ||--o| AcuerdoFinanciero
+@enduml

@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_31
+title Caso de Uso Nivel 1 - CU31: Moderar Calificaciones y Comentarios
+left to right direction
+actor "Administrador" as A
+rectangle "Banco Diario" {
+  usecase "Moderar Calificaciones y Comentarios" as UC31
+}
+A --> UC31
+@enduml

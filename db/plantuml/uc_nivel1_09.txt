@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_09
+title Caso de Uso Nivel 1 - CU09: Aceptar Acuerdo Financiero
+left to right direction
+actor "Solicitante" as A
+rectangle "Banco Diario" {
+  usecase "Aceptar Acuerdo Financiero" as UC09
+  usecase "Registrar Firma Digital" as INC09
+  UC09 ..> INC09 : <<include>>
+}
+A --> UC09
+@enduml

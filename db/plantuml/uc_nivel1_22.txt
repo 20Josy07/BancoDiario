@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_22
+title Caso de Uso Nivel 1 - CU22: Calificar Contraparte
+left to right direction
+actor "Prestamista" as A
+rectangle "Banco Diario" {
+  usecase "Calificar Contraparte" as UC22
+  usecase "Recalcular Scoring" as INC22
+  UC22 ..> INC22 : <<include>>
+}
+A --> UC22
+@enduml

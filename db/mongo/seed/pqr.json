@@ -1,0 +1,22 @@
+[
+  {
+    "_id": "pqr-001",
+    "usuario": 3,
+    "tipo": "Peticion",
+    "texto": "Necesito ayuda con el proceso de fondeo",
+    "estado": "Abierto",
+    "respuesta": "",
+    "fecha": "2026-01-15T10:00:00Z",
+    "categoria": "Financiero"
+  },
+  {
+    "_id": "pqr-002",
+    "usuario": 2,
+    "tipo": "Queja",
+    "texto": "La cuota 3 del prestamo #1 no se actualizo",
+    "estado": "En Proceso",
+    "respuesta": "",
+    "fecha": "2026-02-01T14:30:00Z",
+    "categoria": "Tecnico"
+  }
+]

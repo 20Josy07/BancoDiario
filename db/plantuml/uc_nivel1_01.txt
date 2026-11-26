@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_01
+title Caso de Uso Nivel 1 - CU01: Registrarse e Iniciar Sesion
+left to right direction
+actor "Usuario General" as A
+rectangle "Banco Diario" {
+  usecase "Registrarse e Iniciar Sesion" as UC01
+  usecase "Validar Credenciales" as INC01
+  UC01 ..> INC01 : <<include>>
+}
+A --> UC01
+@enduml

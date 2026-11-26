@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_29
+title Caso de Uso Nivel 1 - CU29: Filtrar PQR por Estado y Fecha
+left to right direction
+actor "Administrador" as A
+rectangle "Banco Diario" {
+  usecase "Filtrar PQR por Estado y Fecha" as UC29
+}
+A --> UC29
+@enduml

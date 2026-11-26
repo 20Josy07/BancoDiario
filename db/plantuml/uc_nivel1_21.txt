@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_21
+title Caso de Uso Nivel 1 - CU21: Responder y Cerrar PQR
+left to right direction
+actor "Administrador" as A
+rectangle "Banco Diario" {
+  usecase "Responder y Cerrar PQR" as UC21
+  usecase "Notificar Respuesta PQR" as INC21
+  UC21 ..> INC21 : <<include>>
+}
+A --> UC21
+@enduml

@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_19
+title Caso de Uso Nivel 1 - CU19: Radicar PQR
+left to right direction
+actor "Solicitante" as A
+rectangle "Banco Diario" {
+  usecase "Radicar PQR" as UC19
+  usecase "Asignar Numero de Ticket" as INC19
+  UC19 ..> INC19 : <<include>>
+}
+A --> UC19
+@enduml

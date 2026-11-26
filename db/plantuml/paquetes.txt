@@ -1,0 +1,66 @@
+@startuml Banco_Diario_Paquetes
+allowmixing
+skinparam layoutEngine smetana
+title Diagrama General de Paquetes - Arquitectura de Microservicios
+
+rectangle "Frontend SPA (webapp/index.html)" as Frontend
+
+package "ms-usuarios-kyc [Puerto 8081 - MVC]" as MS1 {
+    package "modelo" {
+        class Usuario
+        class TokenReset
+    }
+    package "vista" {
+        class VistaRespuestaJson
+    }
+    package "controlador" {
+        class ControladorApiUsuarios
+        class GestorSesion
+    }
+    package "dao & dto" {
+        interface IUsuarioDAO
+        class UsuarioDAOImpl
+        class DAOFactory1
+        class UsuarioDTO
+    }
+}
+
+package "ms-prestamos-pagos [Puerto 8082 - Capas]" as MS2 {
+    package "controller" {
+        class ControladorApiPrestamos
+    }
+    package "service & patterns" {
+        class PrestamoService
+        interface EstrategiaRiesgo
+        class AcuerdoBuilder
+        class NotificacionSubject
+    }
+    package "dao & modelo" {
+        interface IPrestamoDAO
+        class PrestamoDAOImpl
+        class Prestamo
+        class AcuerdoFinanciero
+    }
+}
+
+package "ms-soporte-interacciones [Puerto 8083 - Capas + MongoDB]" as MS3 {
+    package "controller" {
+        class ControladorApiSoporte
+    }
+    package "service" {
+        class SoporteService
+    }
+    package "dao & modelo" {
+        interface IPqrDAO
+        class PqrMongoDAOImpl
+        class PQR
+        class Comentario
+        class Notificacion
+    }
+}
+
+Frontend --> MS1 : REST /api/login, registro, kyc
+Frontend --> MS2 : REST /api/solicitar, invertir, pagar
+Frontend --> MS3 : REST /api/pqr, comentario
+MS2 --> MS3 : Observer (Notificaciones)
+@enduml

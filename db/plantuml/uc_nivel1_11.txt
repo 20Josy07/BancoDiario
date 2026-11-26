@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_11
+title Caso de Uso Nivel 1 - CU11: Validar Identidad KYC
+left to right direction
+actor "Administrador" as A
+rectangle "Banco Diario" {
+  usecase "Validar Identidad KYC" as UC11
+  usecase "Notificar Resultado KYC" as INC11
+  UC11 ..> INC11 : <<include>>
+}
+A --> UC11
+@enduml

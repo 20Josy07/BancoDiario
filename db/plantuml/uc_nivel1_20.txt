@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_20
+title Caso de Uso Nivel 1 - CU20: Consultar Estado de PQR
+left to right direction
+actor "Solicitante" as A
+rectangle "Banco Diario" {
+  usecase "Consultar Estado de PQR" as UC20
+}
+A --> UC20
+@enduml

@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_34
+title Caso de Uso Nivel 1 - CU34: Proyectar Tabla de Amortizacion
+left to right direction
+actor "Solicitante" as A
+rectangle "Banco Diario" {
+  usecase "Proyectar Tabla de Amortizacion" as UC34
+}
+A --> UC34
+@enduml

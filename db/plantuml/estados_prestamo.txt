@@ -1,0 +1,40 @@
+@startuml Banco_Diario_Estados
+title Diagrama de Estados - Prestamo
+skinparam state {
+    BackgroundColor White
+    BorderColor Black
+    ArrowColor #2c3e50
+}
+
+[*] --> Pendiente : "Solicitud recibida"
+Pendiente --> Aprobada : "Admin aprueba + valida riesgo"
+Pendiente --> Rechazada : "Admin rechaza"
+
+Aprobada --> PendienteFondeo : "Aceptado por solicitante"
+PendienteFondeo --> Financiada : "Fondeo completo ACID"
+
+Financiada --> Activa : "Solicitante firma acuerdo"
+Activa --> EnMora : "Cuota atrasada > 7 dias"
+EnMora --> Activa : "Pago recibido y pone al dia"
+
+Activa --> Pagado : "Todas las cuotas pagadas"
+EnMora --> Pagado : "Cancelacion total"
+
+Activa --> [*] : "Finalizado"
+Pagado --> [*] : "Cerrado exitosamente"
+Rechazada --> [*] : "Finalizado rechazado"
+
+note right of PendienteFondeo
+  Patron Observer dispara notificacion
+  a ms-soporte-interacciones cuando
+  cada inversion parcial se registra
+end note
+
+note bottom of Activa
+  Patrón Strategy evalua:
+  Bajo (< 3% score alto, monto < 30%)
+  Medio (3-4% score, monto < 60%)
+  Alto (> monto maximo o score bajo)
+end note
+
+@enduml

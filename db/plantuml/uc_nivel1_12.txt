@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_12
+title Caso de Uso Nivel 1 - CU12: Auditar Prestamos y Garantias
+left to right direction
+actor "Administrador" as A
+rectangle "Banco Diario" {
+  usecase "Auditar Prestamos y Garantias" as UC12
+}
+A --> UC12
+@enduml

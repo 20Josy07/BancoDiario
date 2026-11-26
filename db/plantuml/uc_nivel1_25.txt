@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_25
+title Caso de Uso Nivel 1 - CU25: Generar Reporte Global de Mora
+left to right direction
+actor "Administrador" as A
+rectangle "Banco Diario" {
+  usecase "Generar Reporte Global de Mora" as UC25
+  usecase "Exportar Reporte CSV" as INC25
+  UC25 ..> INC25 : <<include>>
+}
+A --> UC25
+@enduml

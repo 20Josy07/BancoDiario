@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_18
+title Caso de Uso Nivel 1 - CU18: Recuperar Contrasena
+left to right direction
+actor "Usuario General" as A
+rectangle "Banco Diario" {
+  usecase "Recuperar Contrasena" as UC18
+  usecase "Generar Token Temporal" as INC18
+  UC18 ..> INC18 : <<include>>
+}
+A --> UC18
+@enduml

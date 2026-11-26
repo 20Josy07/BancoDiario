@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_07
+title Caso de Uso Nivel 1 - CU07: Registrar Garantia
+left to right direction
+actor "Solicitante" as A
+rectangle "Banco Diario" {
+  usecase "Registrar Garantia" as UC07
+}
+A --> UC07
+@enduml

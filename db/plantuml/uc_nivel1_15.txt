@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_15
+title Caso de Uso Nivel 1 - CU15: Configurar Parametros del Sistema
+left to right direction
+actor "Administrador" as A
+rectangle "Banco Diario" {
+  usecase "Configurar Parametros del Sistema" as UC15
+}
+A --> UC15
+@enduml

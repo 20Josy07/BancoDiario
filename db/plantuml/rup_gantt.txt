@@ -1,0 +1,23 @@
+@startuml Banco_Diario_RUP_Gantt
+skinparam layoutEngine smetana
+title Plan RUP - Cronograma e Iteraciones (12 Semanas)
+
+card "Inicio I1 (Sem 1-2)\nActores, HU, alcance y casos de uso" as I1
+card "Elaboracion E1 (Sem 3-4)\nArquitectura, dominio, clases y BD" as E1
+card "Construccion C1 (Sem 5-6)\nModulo Usuarios y KYC (MVC)" as C1
+card "Construccion C2 (Sem 7-8)\nModulo Prestamos y Pagos (Capas)" as C2
+card "Construccion C3 (Sem 9-10)\nModulo Soporte y MongoDB (Capas)" as C3
+card "Transicion T1 (Sem 11-12)\nPruebas integrales, manuales y cierre" as T1
+
+I1 -right-> E1
+E1 -right-> C1
+C1 -down-> C2
+C2 -left-> C3
+C3 -left-> T1
+
+legend bottom
+  6 integrantes x 6 h/semana = 36 h/semana | Duracion: 12 semanas (6 iteraciones) = 432 horas
+  Valoracion equipo: 432 h x $25.000 COP = $10.800.000 COP | Gastos operativos: $500.000 COP
+  Subtotal: $11.300.000 COP | Imprevistos (10%): $1.130.000 COP | Total estimado: $12.430.000 COP
+end legend
+@enduml

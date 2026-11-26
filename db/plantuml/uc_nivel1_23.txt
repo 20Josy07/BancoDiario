@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_23
+title Caso de Uso Nivel 1 - CU23: Escribir Comentario de Experiencia
+left to right direction
+actor "Solicitante" as A
+rectangle "Banco Diario" {
+  usecase "Escribir Comentario de Experiencia" as UC23
+}
+A --> UC23
+@enduml

@@ -1,0 +1,35 @@
+@startuml Banco_Diario_Nivel0
+skinparam layoutEngine smetana
+left to right direction
+title Diagrama de Casos de Uso - Nivel 0
+
+actor "Usuario General" as U
+actor "Solicitante" as S
+actor "Prestamista" as P
+actor "Administrador" as A
+
+rectangle "Plataforma Banco Diario (Microservicios)" {
+    usecase "Gestion de Usuarios, Perfil y KYC" as UC1
+    usecase "Gestion de Prestamos y Garantias" as UC2
+    usecase "Gestion de Inversiones y Fondeo" as UC3
+    usecase "Acuerdos Digitales y Pagos" as UC4
+    usecase "Gestion de PQR y Notificaciones" as UC5
+    usecase "Calificaciones, Comentarios y Scoring" as UC6
+    usecase "Visualizacion de Reportes y Consultas" as UC7
+    usecase "Administracion, Mora y Configuracion" as UC8
+}
+
+U --> UC1
+U --> UC5
+S --> UC2
+S --> UC4
+S --> UC6
+S --> UC7
+P --> UC3
+P --> UC6
+P --> UC7
+A --> UC1
+A --> UC5
+A --> UC7
+A --> UC8
+@enduml

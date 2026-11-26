@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_24
+title Caso de Uso Nivel 1 - CU24: Generar Reporte Historico de Ganancias
+left to right direction
+actor "Prestamista" as A
+rectangle "Banco Diario" {
+  usecase "Generar Reporte Historico de Ganancias" as UC24
+  usecase "Exportar Reporte CSV" as INC24
+  UC24 ..> INC24 : <<include>>
+}
+A --> UC24
+@enduml

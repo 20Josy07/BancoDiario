@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_17
+title Caso de Uso Nivel 1 - CU17: Actualizar Perfil de Usuario
+left to right direction
+actor "Usuario General" as A
+rectangle "Banco Diario" {
+  usecase "Actualizar Perfil de Usuario" as UC17
+  usecase "Verificar Estado KYC" as INC17
+  UC17 ..> INC17 : <<include>>
+}
+A --> UC17
+@enduml

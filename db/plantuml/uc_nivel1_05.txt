@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_05
+title Caso de Uso Nivel 1 - CU05: Consultar Inversiones y Ganancias
+left to right direction
+actor "Prestamista" as A
+rectangle "Banco Diario" {
+  usecase "Consultar Inversiones y Ganancias" as UC05
+}
+A --> UC05
+@enduml

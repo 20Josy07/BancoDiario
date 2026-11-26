@@ -1,0 +1,23 @@
+@startuml Banco_Diario_Secuencia
+title Secuencia de Fondeo - Integridad ACID + Patron Observer
+
+actor Prestamista
+participant "ms-prestamos-pagos\n(8082)" as PRE
+database "MySQL\n(bd_prestamo)" as MDB
+participant "ms-soporte-interacciones\n(8083)" as SOP
+
+Prestamista -> PRE : POST /api/invertir(prestamoId, monto)
+activate PRE
+PRE -> PRE : Validar KYC, saldoDisponible y monto faltante
+PRE -> MDB : BEGIN TRANSACTION (ACID)
+PRE -> MDB : UPDATE Usuario SET saldo_disponible = saldo_disponible - monto
+PRE -> MDB : INSERT INTO Financiamiento (prestamoId, prestamistaId, monto)
+PRE -> MDB : UPDATE Prestamo SET fondeado = fondeado + monto
+PRE -> MDB : COMMIT
+PRE -> SOP : Observer -> POST /api/notificacion (Fondeo registrado)
+activate SOP
+SOP --> PRE : 201 Created (Guardado en MongoDB)
+deactivate SOP
+PRE --> Prestamista : 200 OK {mensaje, estado}
+deactivate PRE
+@enduml

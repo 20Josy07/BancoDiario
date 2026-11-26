@@ -1,0 +1,22 @@
+[
+  {
+    "_id": "comentario-001",
+    "prestamo": 1,
+    "autor": 2,
+    "destinatario": 3,
+    "estrellas": 5,
+    "texto": "Trato impecable, pagos puntuales y comunicacion clara",
+    "fecha": "2026-03-01T12:00:00Z",
+    "visible": true
+  },
+  {
+    "_id": "comentario-002",
+    "prestamo": 1,
+    "autor": 3,
+    "destinatario": 2,
+    "estrellas": 4,
+    "texto": "Garantia valida, proceso rapido",
+    "fecha": "2026-03-02T14:00:00Z",
+    "visible": true
+  }
+]

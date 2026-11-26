@@ -1,0 +1,57 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>co.edu.uac</groupId>
+    <artifactId>banco-diario</artifactId>
+    <version>1.0</version>
+
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Clase que arranca el servidor web embebido y abre el navegador. -->
+        <exec.mainClass>co.edu.uac.bancodiario.app.Main</exec.mainClass>
+    </properties>
+
+    <dependencies>
+        <!-- Sin dependencias externas: el servidor HTTP incluido en el JDK publica la interfaz en localhost. -->
+    </dependencies>
+
+    <build>
+        <finalName>BancoDiario</finalName>
+        <!-- Las paginas viven en src/main/webapp (la carpeta que NetBeans muestra
+             como "Web Pages"). Se declaran como recurso con targetPath webapp para
+             que acaben dentro del JAR en /webapp, que es exactamente la ruta que
+             Estaticos.java lee por classpath con getResourceAsStream("/webapp"...).
+             El empaquetado sigue siendo jar: el servidor embebido del JDK sigue
+             funcionando con java -jar BancoDiario.jar sin necesidad de Tomcat. -->
+        <resources>
+            <resource>
+                <directory>src/main/webapp</directory>
+                <targetPath>webapp</targetPath>
+            </resource>
+        </resources>
+        <plugins>
+            <!-- Empaqueta la interfaz web (HTML/CSS/JS) dentro del JAR en /webapp. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.1</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>${exec.mainClass}</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+            <!-- Copia src/main/resources al JAR con la configuracion estandar de Maven. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

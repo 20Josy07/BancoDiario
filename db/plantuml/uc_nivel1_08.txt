@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_08
+title Caso de Uso Nivel 1 - CU08: Consultar Estado y Calendario de Pagos
+left to right direction
+actor "Solicitante" as A
+rectangle "Banco Diario" {
+  usecase "Consultar Estado y Calendario de Pagos" as UC08
+}
+A --> UC08
+@enduml

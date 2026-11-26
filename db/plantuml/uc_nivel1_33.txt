@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_33
+title Caso de Uso Nivel 1 - CU33: Generar Reporte de Estado de Cuenta
+left to right direction
+actor "Solicitante" as A
+rectangle "Banco Diario" {
+  usecase "Generar Reporte de Estado de Cuenta" as UC33
+  usecase "Exportar Reporte CSV" as INC33
+  UC33 ..> INC33 : <<include>>
+}
+A --> UC33
+@enduml

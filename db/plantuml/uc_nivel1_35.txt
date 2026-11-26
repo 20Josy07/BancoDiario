@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_35
+title Caso de Uso Nivel 1 - CU35: Descargar Comprobante de Pago
+left to right direction
+actor "Solicitante" as A
+rectangle "Banco Diario" {
+  usecase "Descargar Comprobante de Pago" as UC35
+}
+A --> UC35
+@enduml

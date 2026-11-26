@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_36
+title Caso de Uso Nivel 1 - CU36: Exportar Reporte General de Auditoria
+left to right direction
+actor "Administrador" as A
+rectangle "Banco Diario" {
+  usecase "Exportar Reporte General de Auditoria" as UC36
+}
+A --> UC36
+@enduml

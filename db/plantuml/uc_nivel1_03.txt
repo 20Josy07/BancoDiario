@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_03
+title Caso de Uso Nivel 1 - CU03: Ver Solicitudes y Nivel de Riesgo
+left to right direction
+actor "Prestamista" as A
+rectangle "Banco Diario" {
+  usecase "Ver Solicitudes y Nivel de Riesgo" as UC03
+}
+A --> UC03
+@enduml

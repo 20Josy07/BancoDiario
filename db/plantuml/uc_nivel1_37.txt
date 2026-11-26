@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_37
+title Caso de Uso Nivel 1 - CU37: Gestionar Estado de Cuenta de Usuarios
+left to right direction
+actor "Administrador" as A
+rectangle "Banco Diario" {
+  usecase "Gestionar Estado de Cuenta de Usuarios" as UC37
+}
+A --> UC37
+@enduml

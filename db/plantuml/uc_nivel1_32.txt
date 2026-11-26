@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_32
+title Caso de Uso Nivel 1 - CU32: Consultar Reputacion Detallada
+left to right direction
+actor "Prestamista" as A
+rectangle "Banco Diario" {
+  usecase "Consultar Reputacion Detallada" as UC32
+}
+A --> UC32
+@enduml

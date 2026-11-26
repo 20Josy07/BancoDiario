@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_10
+title Caso de Uso Nivel 1 - CU10: Realizar Pago de Cuota
+left to right direction
+actor "Solicitante" as A
+rectangle "Banco Diario" {
+  usecase "Realizar Pago de Cuota" as UC10
+  usecase "Actualizar Estado de Cuota" as INC10
+  UC10 ..> INC10 : <<include>>
+}
+A --> UC10
+@enduml

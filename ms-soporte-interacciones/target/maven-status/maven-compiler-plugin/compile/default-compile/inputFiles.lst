@@ -1,0 +1,11 @@
+C:\Users\josya\Desktop\BancoDiario\ms-soporte-interacciones\src\main\java\co\edu\uac\mssoporte\app\Main.java
+C:\Users\josya\Desktop\BancoDiario\ms-soporte-interacciones\src\main\java\co\edu\uac\mssoporte\controller\ControladorApiSoporte.java
+C:\Users\josya\Desktop\BancoDiario\ms-soporte-interacciones\src\main\java\co\edu\uac\mssoporte\dao\DAOFactory.java
+C:\Users\josya\Desktop\BancoDiario\ms-soporte-interacciones\src\main\java\co\edu\uac\mssoporte\dao\IPqrDAO.java
+C:\Users\josya\Desktop\BancoDiario\ms-soporte-interacciones\src\main\java\co\edu\uac\mssoporte\dao\PqrMongoDAOImpl.java
+C:\Users\josya\Desktop\BancoDiario\ms-soporte-interacciones\src\main\java\co\edu\uac\mssoporte\db\MongoConnectionSingleton.java
+C:\Users\josya\Desktop\BancoDiario\ms-soporte-interacciones\src\main\java\co\edu\uac\mssoporte\modelo\Comentario.java
+C:\Users\josya\Desktop\BancoDiario\ms-soporte-interacciones\src\main\java\co\edu\uac\mssoporte\modelo\Notificacion.java
+C:\Users\josya\Desktop\BancoDiario\ms-soporte-interacciones\src\main\java\co\edu\uac\mssoporte\modelo\PQR.java
+C:\Users\josya\Desktop\BancoDiario\ms-soporte-interacciones\src\main\java\co\edu\uac\mssoporte\service\SoporteService.java
+C:\Users\josya\Desktop\BancoDiario\ms-soporte-interacciones\src\main\java\co\edu\uac\mssoporte\utilidades\UtilidadesHttp.java

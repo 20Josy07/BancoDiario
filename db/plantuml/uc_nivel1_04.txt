@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_04
+title Caso de Uso Nivel 1 - CU04: Financiar Prestamo
+left to right direction
+actor "Prestamista" as A
+rectangle "Banco Diario" {
+  usecase "Financiar Prestamo" as UC04
+  usecase "Validar Saldo Disponible" as INC04
+  UC04 ..> INC04 : <<include>>
+}
+A --> UC04
+@enduml

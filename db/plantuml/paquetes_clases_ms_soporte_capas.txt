@@ -1,0 +1,35 @@
+@startuml paquetes_clases_ms_soporte_capas
+title Diagrama de Paquetes con Clases - ms-soporte-interacciones (Arquitectura en Capas + MongoDB)
+package "ms-soporte-interacciones [Puerto 8083]" {
+  package "controller (Capa Presentacion)" {
+    class ControladorApiSoporte
+  }
+  package "service (Capa Negocio)" {
+    class SoporteService
+  }
+  package "dao (Capa Persistencia NoSQL)" {
+    interface IPqrDAO
+    class PqrMongoDAOImpl <<DAO MongoDB>>
+    class DAOFactory <<Factory>>
+  }
+  package "modelo (Documentos NoSQL)" {
+    class PQR
+    class Comentario
+    class Notificacion
+  }
+  package "dto" {
+    class PqrDTO
+    class ComentarioDTO
+    class NotificacionDTO
+  }
+  package "db" {
+    class MongoConnectionSingleton <<Singleton>>
+  }
+}
+ControladorApiSoporte --> SoporteService
+ControladorApiSoporte ..> PqrDTO
+SoporteService --> IPqrDAO
+PqrMongoDAOImpl ..|> IPqrDAO
+DAOFactory ..> PqrMongoDAOImpl
+PqrMongoDAOImpl --> MongoConnectionSingleton
+@enduml

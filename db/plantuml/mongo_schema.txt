@@ -1,0 +1,40 @@
+@startuml MongoDB_Schema
+skinparam layoutEngine smetana
+title Modelo No Relacional - Colecciones MongoDB (bd_soporte)
+
+package "bd_soporte (MongoDB - ms-soporte-interacciones)" {
+    card PQR [
+        <b>Coleccion: pqr</b>
+        ----
+        _id: ObjectId
+        usuario: int
+        tipo: String
+        texto: String
+        estado: String
+        respuesta: String
+        fecha: ISODate
+    ]
+    card Calificaciones [
+        <b>Coleccion: calificaciones</b>
+        ----
+        _id: ObjectId
+        prestamo: int
+        autor: int
+        destinatario: int
+        estrellas: int
+        texto: String
+        visible: boolean
+        fecha: ISODate
+    ]
+    card Notificaciones [
+        <b>Coleccion: notificaciones</b>
+        ----
+        _id: ObjectId
+        usuario: int
+        mensaje: String
+        tipo: String
+        leida: boolean
+        fecha: ISODate
+    ]
+}
+@enduml

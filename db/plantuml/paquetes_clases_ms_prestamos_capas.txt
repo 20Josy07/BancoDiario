@@ -1,0 +1,48 @@
+@startuml paquetes_clases_ms_prestamos_capas
+title Diagrama de Paquetes con Clases - ms-prestamos-pagos (Arquitectura en Capas + MySQL)
+package "ms-prestamos-pagos [Puerto 8082]" {
+  package "controller (Capa Presentacion)" {
+    class ControladorApiPrestamos
+  }
+  package "service (Capa Negocio)" {
+    class PrestamoService
+  }
+  package "patterns (Patrones GoF)" {
+    interface EstrategiaRiesgo <<Strategy>>
+    class AcuerdoBuilder <<Builder>>
+    class NotificacionSubject <<Observer>>
+    interface ObservadorNotificacion <<Observer>>
+  }
+  package "dao (Capa Persistencia)" {
+    interface IPrestamoDAO
+    class PrestamoDAOImpl <<DAO>>
+    class DAOFactory <<Factory>>
+  }
+  package "modelo (Capa Dominio)" {
+    class Prestamo
+    class Garantia
+    class Cuota
+    class Pago
+    class Financiamiento
+    class AcuerdoFinanciero
+  }
+  package "dto" {
+    class PrestamoDTO
+    class SolicitudDTO
+    class PagoDTO
+  }
+  package "db & config" {
+    class MySQLConnectionSingleton <<Singleton>>
+    class ConfiguracionSistemaSingleton <<Singleton>>
+  }
+}
+ControladorApiPrestamos --> PrestamoService
+ControladorApiPrestamos ..> PrestamoDTO
+PrestamoService --> IPrestamoDAO
+PrestamoService --> EstrategiaRiesgo
+PrestamoService --> AcuerdoBuilder
+PrestamoService --> NotificacionSubject
+PrestamoDAOImpl ..|> IPrestamoDAO
+DAOFactory ..> PrestamoDAOImpl
+PrestamoDAOImpl --> MySQLConnectionSingleton
+@enduml

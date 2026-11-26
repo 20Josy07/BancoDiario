@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_06
+title Caso de Uso Nivel 1 - CU06: Solicitar Prestamo
+left to right direction
+actor "Solicitante" as A
+rectangle "Banco Diario" {
+  usecase "Solicitar Prestamo" as UC06
+  usecase "Registrar Garantia" as INC06
+  UC06 ..> INC06 : <<include>>
+}
+A --> UC06
+@enduml

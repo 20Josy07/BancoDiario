@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_27
+title Caso de Uso Nivel 1 - CU27: Consultar Historial de Actividad y KYC
+left to right direction
+actor "Usuario General" as A
+rectangle "Banco Diario" {
+  usecase "Consultar Historial de Actividad y KYC" as UC27
+}
+A --> UC27
+@enduml

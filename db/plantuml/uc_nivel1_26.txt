@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_26
+title Caso de Uso Nivel 1 - CU26: Cambiar Contrasena Autenticado
+left to right direction
+actor "Usuario General" as A
+rectangle "Banco Diario" {
+  usecase "Cambiar Contrasena Autenticado" as UC26
+  usecase "Validar Clave Actual" as INC26
+  UC26 ..> INC26 : <<include>>
+}
+A --> UC26
+@enduml

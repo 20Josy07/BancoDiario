@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_16
+title Caso de Uso Nivel 1 - CU16: Consultar Perfil de Usuario
+left to right direction
+actor "Usuario General" as A
+rectangle "Banco Diario" {
+  usecase "Consultar Perfil de Usuario" as UC16
+}
+A --> UC16
+@enduml

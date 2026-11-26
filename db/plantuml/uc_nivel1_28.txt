@@ -1,0 +1,9 @@
+@startuml CasoUso_Nivel1_28
+title Caso de Uso Nivel 1 - CU28: Gestionar Bloqueo de Documento KYC
+left to right direction
+actor "Administrador" as A
+rectangle "Banco Diario" {
+  usecase "Gestionar Bloqueo de Documento KYC" as UC28
+}
+A --> UC28
+@enduml

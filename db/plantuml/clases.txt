@@ -1,0 +1,130 @@
+@startuml Banco_Diario_Clases
+skinparam layoutEngine smetana
+title Diagrama de Clases - Modelo de Dominio Unificado
+
+package "ms-usuarios-kyc" as MS1 {
+    enum Rol {
+        SOLICITANTE
+        PRESTAMISTA
+        ADMINISTRADOR
+    }
+    class Usuario {
+        +int id
+        +String nombre
+        +String correo
+        +String hashClave
+        +String telefono
+        +String documento
+        +String kyc
+        +Rol rol
+        +BigDecimal saldoDisponible
+        +login(corr, clave): Boolean
+        +perfil(nom, tel, doc): void
+        +validarKyc(estado, adminId): void
+    }
+    class ValidacionKYC {
+        +int idUsuario
+        +int idAdministrador
+        +String estado
+        +LocalDateTime fecha
+    }
+    class TokenReset {
+        +String token
+        +String correo
+        +LocalDateTime expira
+        +int intentos
+    }
+}
+
+package "ms-prestamos-pagos" as MS2 {
+    enum Estado {
+        PENDIENTE
+        APROBADO
+        RECHAZADO
+        FINANCIADO
+        ACTIVO
+        EN_MORA
+        PAGADO
+    }
+    class Prestamo {
+        +int id
+        +int solicitante
+        +BigDecimal monto
+        +int meses
+        +Estado estado
+        +String riesgo
+        +BigDecimal fondeado
+        +BigDecimal tasa
+        +solicitar(monto, meses, desc): Prestamo
+        +fondear(prestamista, monto): void
+        +aceptar(firmar): void
+        +pagar(cuota, monto): void
+    }
+    class Garantia {
+        +String descripcion
+        +BigDecimal valor
+        +String soporte
+    }
+    class Cuota {
+        +int numero
+        +LocalDate fecha
+        +BigDecimal monto
+        +BigDecimal abonado
+        +estado(): String
+    }
+    class Pago {
+        +int prestamo
+        +int cuota
+        +int solicitante
+        +BigDecimal monto
+        +LocalDateTime fecha
+    }
+    class Financiamiento {
+        +int prestamista
+        +BigDecimal monto
+    }
+    class AcuerdoFinanciero {
+        +String texto
+        +LocalDateTime generado
+        +LocalDateTime aceptado
+        +String ipOrigen
+    }
+}
+
+package "ms-soporte-interacciones" as MS3 {
+    class PQR {
+        +String id
+        +int usuario
+        +String tipo
+        +String texto
+        +String estado
+        +String respuesta
+        +LocalDateTime fecha
+    }
+    class Comentario {
+        +String id
+        +int prestamo
+        +int autor
+        +int destinatario
+        +int estrellas
+        +String texto
+        +boolean visible
+    }
+    class Notificacion {
+        +String id
+        +int usuario
+        +String mensaje
+        +boolean leida
+        +String tipo
+    }
+}
+
+Usuario "1" -- "0..*" PQR : radica
+Usuario "1" -- "0..*" Comentario : escribe
+Usuario "1" -- "0..*" Notificacion : recibe
+Prestamo "1" *-- "1..*" Cuota : genera
+Prestamo "1" -- "0..*" Pago : recibe
+Prestamo "1" -- "0..*" Financiamiento : agrupa
+Prestamo "1" *-- "1" Garantia : respaldada por
+Prestamo "1" -- "0..1" AcuerdoFinanciero : formaliza
+@enduml

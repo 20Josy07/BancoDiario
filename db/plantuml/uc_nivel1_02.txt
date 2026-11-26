@@ -1,0 +1,11 @@
+@startuml CasoUso_Nivel1_02
+title Caso de Uso Nivel 1 - CU02: Consultar Notificaciones
+left to right direction
+actor "Usuario General" as A
+rectangle "Banco Diario" {
+  usecase "Consultar Notificaciones" as UC02
+  usecase "Marcar Notificacion Leida" as INC02
+  UC02 ..> INC02 : <<include>>
+}
+A --> UC02
+@enduml
