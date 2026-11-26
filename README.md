@@ -133,18 +133,20 @@ Selecciona la opción **`[1] Iniciar sistema completo`**:
 
 ## Equipo de Desarrollo
 
-* **Josimar Acosta**
-* **Tania Barraza**
-* **Juan Delahoz**
-* **Fabrizzio Estrada**
-* **Melannie Manotas**
-* **Areana Pérez**
+Proyecto desarrollado por estudiantes de **Ingeniería de Sistemas** de la **Universidad Autónoma del Caribe**:
 
-```
+- **Josimar Acosta**
+- **Tania Barraza**
+- **Juan Delahoz**
+- **Fabrizzio Estrada**
+- **Melannie Manotas**
+- **Areana Pérez**
 
-### Mejoras clave aplicadas:
-* **Ubicación estratégica del video:** Se colocó dentro de una cita destacada (`>`) al inicio del documento para que el docente o cualquier evaluador lo encuentre de inmediato sin tener que hacer scroll hasta el final. *(Recuerda verificar que el enlace de Google Drive tenga permisos de "Cualquier persona con el enlace puede ver").*
-* **Badges visuales:** Añaden contexto inmediato sobre el stack tecnológico (`Java 17+`, `MySQL`, `MongoDB`, `Maven`).
-* **Jerarquía tipográfica:** Mejor separación visual en los patrones arquitectónicos y avisos clave como el apagado de servicios.
+---
 
-```
+<div align="center">
+
+**¡Muchas gracias por revisar nuestro proyecto!**  
+*Desarrollado con dedicación para la asignatura de Diseño de Software — Periodo 2026-02.*
+
+</div>
